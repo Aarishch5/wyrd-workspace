@@ -34,7 +34,3 @@ Preview the production build with `npm run preview`.
 - `src/styles`: shared themes and design tokens
 - `src/types`: shared TypeScript models
 
-## Status
-
-Initial setup is complete. Screens, sample data, navigation and the design system will be implemented in subsequent stages.
-# wyrd-workspace
