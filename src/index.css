@@ -48,4 +48,10 @@
     color: var(--color-main);
     font-weight: 600;
   }
+
+  @media (width < 48rem) {
+    .sidebar-link {
+      padding-block: 0.625rem;
+    }
+  }
 }
