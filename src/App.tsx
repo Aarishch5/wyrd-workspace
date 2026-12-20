@@ -6,7 +6,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-page text-main md:flex">
       <Sidebar />
-      <main className="min-w-0 flex-1 px-6 py-12 sm:px-12">
+      <main className="min-w-0 flex-1 px-6 py-8 sm:px-12">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<h1 className="text-2xl">Projects</h1>} />

@@ -40,6 +40,18 @@
 }
 
 @layer components {
+  .filter-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--color-muted);
+    border-bottom: 1.5px solid var(--color-muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
   .sidebar-link {
     display: block;
     padding: 0.25rem 0.75rem;
