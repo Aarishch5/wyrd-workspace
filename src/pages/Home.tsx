@@ -1,12 +1,17 @@
+import { useState } from 'react'
 import Card from '../components/ui/Card'
+import Input from '../components/ui/Input'
 import AttentionList from '../components/AttentionList'
 import { demoDate, demoNow, demoTimeZone } from '../data/demo'
 import { projects } from '../data/projects'
 import { invoices } from '../data/invoices'
 import { hiringRequests } from '../data/hiring'
 import { salesOpportunities } from '../data/sales'
+import { clients } from '../data/clients'
 
 export default function Home() {
+  const [search, setSearch] = useState('')
+
   const allItems = [
     ...projects.map((project) => ({ ...project, module: 'Projects' })),
     ...invoices.map((invoice) => ({ ...invoice, module: 'Finance' })),
@@ -17,10 +22,26 @@ export default function Home() {
   const closedStatuses = ['completed', 'paid', 'filled', 'won', 'lost']
   const activeItems = allItems.filter((item) => !closedStatuses.includes(item.status))
 
-  const overdue = activeItems.filter((item) => item.dueDate < demoDate).length
-  const waitingOnUs = activeItems.filter((item) => item.waitingOn === 'us').length
-  const waitingOnClient = activeItems.filter((item) => item.waitingOn === 'client').length
-  const dueToday = activeItems.filter((item) => item.dueDate === demoDate).length
+  const searchText = search.trim().toLowerCase()
+  const visibleItems = activeItems.filter((item) => {
+    if (item.title.toLowerCase().includes(searchText)) {
+      return true
+    }
+
+    const client = clients.find((client) => client.id === item.clientId)
+    if (client) {
+      return client.name.toLowerCase().includes(searchText)
+    }
+
+    return false
+  })
+
+  const noResults = searchText !== '' && visibleItems.length === 0
+
+  const overdue = visibleItems.filter((item) => item.dueDate < demoDate).length
+  const waitingOnUs = visibleItems.filter((item) => item.waitingOn === 'us').length
+  const waitingOnClient = visibleItems.filter((item) => item.waitingOn === 'client').length
+  const dueToday = visibleItems.filter((item) => item.dueDate === demoDate).length
 
   const date = new Date(demoNow).toLocaleDateString('en-IN', {
     weekday: 'long',
@@ -60,8 +81,24 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="items-heading" className="mt-8 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col">
-        <h2 id="items-heading" className="shrink-0 text-xl">Open items</h2>
-        <AttentionList items={activeItems} />
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="items-heading" className="text-xl">Pending Works</h2>
+          <div className="w-full sm:w-72">
+            <Input
+              id="item-search"
+              label="Search items"
+              hideLabel
+              type="search"
+              value={search}
+              onChange={setSearch}
+              placeholder="Search by title or client"
+            />
+          </div>
+        </div>
+        {noResults && (
+          <p role="status" className="mt-4 text-muted">No items match your search. Try another title or client name.</p>
+        )}
+        {!noResults && <AttentionList items={visibleItems} />}
       </section>
     </div>
   )

@@ -76,9 +76,9 @@ export default function AttentionList({ items }: AttentionListProps) {
         ))}
       </ul>
 
-      <div className="mt-4 hidden min-h-0 flex-1 overflow-auto xl:block" tabIndex={0} role="region" aria-label="Open items list">
+      <div className="mt-4 hidden min-h-0 flex-1 overflow-auto xl:block" tabIndex={0} role="region" aria-label="Pending Works list">
         <table className="w-full text-left text-sm">
-          <caption className="sr-only">Open items, earliest due dates first</caption>
+          <caption className="sr-only">Pending Works, earliest due dates first</caption>
           <thead className="sticky top-0 bg-page">
             <tr className="border-b border-border text-muted">
               <th scope="col" className="px-3 py-3 font-medium">Item</th>
