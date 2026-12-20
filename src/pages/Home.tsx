@@ -3,10 +3,7 @@ import Card from '../components/ui/Card'
 import Input from '../components/ui/Input'
 import AttentionList from '../components/AttentionList'
 import { demoDate, demoNow, demoTimeZone } from '../data/demo'
-import { projects } from '../data/projects'
-import { invoices } from '../data/invoices'
-import { hiringRequests } from '../data/hiring'
-import { salesOpportunities } from '../data/sales'
+import { getPendingItems } from '../lib/getPendingItems'
 import { clients } from '../data/clients'
 
 export default function Home() {
@@ -14,15 +11,7 @@ export default function Home() {
   const [module, setModule] = useState('all')
   const [waitingOn, setWaitingOn] = useState('all')
 
-  const allItems = [
-    ...projects.map((project) => ({ ...project, module: 'Projects' })),
-    ...invoices.map((invoice) => ({ ...invoice, module: 'Finance' })),
-    ...hiringRequests.map((request) => ({ ...request, module: 'Hiring' })),
-    ...salesOpportunities.map((sale) => ({ ...sale, module: 'Sales' })),
-  ]
-
-  const closedStatuses = ['completed', 'paid', 'filled', 'won', 'lost']
-  const activeItems = allItems.filter((item) => !closedStatuses.includes(item.status))
+  const activeItems = getPendingItems()
 
   const searchText = search.trim().toLowerCase()
   const visibleItems = activeItems.filter((item) => {

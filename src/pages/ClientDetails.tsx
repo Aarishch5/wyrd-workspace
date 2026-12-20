@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Card from '../components/ui/Card'
+import WaitingList from '../components/WaitingList'
+import { getPendingItems } from '../lib/getPendingItems'
 import { clients } from '../data/clients'
 import { clientMessages } from '../data/messages'
 import { demoTimeZone } from '../data/demo'
@@ -23,6 +25,10 @@ export default function ClientDetails() {
   }
 
   const contact = client.contacts[0]
+  const pendingItems = getPendingItems().filter((item) => item.clientId === client.id)
+  const waitingOnClient = pendingItems.filter((item) => item.waitingOn === 'client')
+  const waitingOnUs = pendingItems.filter((item) => item.waitingOn === 'us')
+
   const messages = clientMessages.filter((message) => message.clientId === client.id)
   messages.sort((first, second) =>
     new Date(second.sentAt).getTime() - new Date(first.sentAt).getTime(),
@@ -48,7 +54,7 @@ export default function ClientDetails() {
   }
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-6xl">
       <Link to="/clients" className="text-sm text-accent underline underline-offset-2">Back to Clients</Link>
       <h1 className="mt-4 text-2xl">{client.name}</h1>
       <p className="mt-1 text-sm text-muted">{client.industry}</p>
@@ -68,7 +74,7 @@ export default function ClientDetails() {
         </Card>
       </section>
 
-      <dl className="mt-6 grid gap-5 text-sm sm:grid-cols-2">
+      <dl className="grid gap-4 border-b border-border py-4 text-sm sm:grid-cols-3">
         <div>
           <dt className="text-muted">Account manager</dt>
           <dd className="mt-1">{client.accountManager}</dd>
@@ -76,19 +82,35 @@ export default function ClientDetails() {
         <div>
           <dt className="text-muted">Main contact</dt>
           <dd className="mt-1">
-            {contact && (
-              <>
-                <p>{contact.name}</p>
-                <p className="mt-1 text-muted">{contact.role}</p>
-                <a href={`mailto:${contact.email}`} className="mt-1 inline-block break-all text-accent underline underline-offset-2">
-                  {contact.email}
-                </a>
-              </>
-            )}
+            {contact && <span>{contact.name} <span className="text-muted">· {contact.role}</span></span>}
             {!contact && 'No contact added'}
           </dd>
         </div>
+        <div>
+          <dt className="text-muted">Email</dt>
+          <dd className="mt-1">
+            {contact && (
+              <a href={`mailto:${contact.email}`} className="break-all text-accent hover:underline">
+                {contact.email}
+              </a>
+            )}
+            {!contact && 'No email added'}
+          </dd>
+        </div>
       </dl>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <WaitingList
+          title="Waiting on client"
+          items={waitingOnClient}
+          emptyMessage="Nothing is waiting on this client."
+        />
+        <WaitingList
+          title="Waiting on us"
+          items={waitingOnUs}
+          emptyMessage="Our team has no pending actions for this client."
+        />
+      </div>
     </div>
   )
 }
