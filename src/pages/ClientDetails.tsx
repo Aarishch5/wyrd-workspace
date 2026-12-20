@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import WaitingList from '../components/WaitingList'
+import ClientOverview from '../components/ClientOverview'
 import { getPendingItems } from '../lib/getPendingItems'
 import { clients } from '../data/clients'
 import { clientMessages } from '../data/messages'
@@ -98,6 +99,8 @@ export default function ClientDetails() {
           </dd>
         </div>
       </dl>
+
+      <ClientOverview clientId={client.id} />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <WaitingList
