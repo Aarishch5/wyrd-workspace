@@ -2,6 +2,7 @@ import Sidebar from './components/Sidebar'
 import { Route, Routes } from 'react-router-dom'
 import Home from './pages/Home'
 import Clients from './pages/Clients'
+import ClientDetails from './pages/ClientDetails'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<h1 className="text-2xl">Projects</h1>} />
           <Route path="/clients" element={<Clients />} />
+          <Route path="/clients/:clientId" element={<ClientDetails />} />
           <Route path="/finance" element={<h1 className="text-2xl">Finance</h1>} />
           <Route path="/hiring" element={<h1 className="text-2xl">Hiring</h1>} />
           <Route path="/sales" element={<h1 className="text-2xl">Sales</h1>} />

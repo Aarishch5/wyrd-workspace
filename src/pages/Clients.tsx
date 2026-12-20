@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import { clients } from '../data/clients'
 
@@ -16,36 +17,33 @@ export default function Clients() {
 
           return (
             <li key={client.id}>
-              <Card>
-                <h2 className="text-xl">{client.name}</h2>
-                <p className="mt-1 text-sm text-muted">{client.industry}</p>
+              <Link to={`/clients/${client.id}`} className="block rounded-lg" aria-label={`View ${client.name}`}>
+                <Card>
+                  <h2 className="text-xl">{client.name}</h2>
+                  <p className="mt-1 text-sm text-muted">{client.industry}</p>
 
-                <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-                  <div>
-                    <dt className="text-muted">Account manager</dt>
-                    <dd className="mt-1">{client.accountManager}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted">Main contact</dt>
-                    <dd className="mt-1">
-                      {contact ? (
-                        <>
-                          <p>{contact.name}</p>
-                          <p className="mt-1 text-muted">{contact.role}</p>
-                          <a
-                            href={`mailto:${contact.email}`}
-                            className="mt-1 inline-block break-all text-accent underline underline-offset-2"
-                          >
-                            {contact.email}
-                          </a>
-                        </>
-                      ) : (
-                        'No contact added'
-                      )}
-                    </dd>
-                  </div>
-                </dl>
-              </Card>
+                  <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-muted">Account manager</dt>
+                      <dd className="mt-1">{client.accountManager}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Main contact</dt>
+                      <dd className="mt-1">
+                        {contact ? (
+                          <>
+                            <p>{contact.name}</p>
+                            <p className="mt-1 text-muted">{contact.role}</p>
+                            <p className="mt-1 break-all text-muted">{contact.email}</p>
+                          </>
+                        ) : (
+                          'No contact added'
+                        )}
+                      </dd>
+                    </div>
+                  </dl>
+                </Card>
+              </Link>
             </li>
           )
         })}
