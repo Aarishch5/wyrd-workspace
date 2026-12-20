@@ -8,7 +8,7 @@ import { clients } from '../data/clients'
 import { clientMessages } from '../data/messages'
 import { demoTimeZone } from '../data/demo'
 
-export default function ClientDetails() {
+export default function ClientDetails({ editor }: { editor: boolean }) {
   const { clientId } = useParams()
   const client = clients.find((client) => client.id === clientId)
 
@@ -26,7 +26,11 @@ export default function ClientDetails() {
   }
 
   const contact = client.contacts[0]
-  const pendingItems = getPendingItems().filter((item) => item.clientId === client.id)
+  const pendingItems = getPendingItems().filter((item) => {
+    if (item.clientId !== client.id) return false
+    if (editor && item.module !== 'Projects') return false
+    return true
+  })
   const waitingOnClient = pendingItems.filter((item) => item.waitingOn === 'client')
   const waitingOnUs = pendingItems.filter((item) => item.waitingOn === 'us')
 
@@ -100,7 +104,7 @@ export default function ClientDetails() {
         </div>
       </dl>
 
-      <ClientOverview clientId={client.id} />
+      <ClientOverview clientId={client.id} editor={editor} />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <WaitingList

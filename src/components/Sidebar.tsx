@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
-export default function Sidebar() {
+interface SidebarProps {
+  editor: boolean
+  onChange: (editor: boolean) => void
+}
+
+export default function Sidebar({ editor, onChange }: SidebarProps) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -27,25 +32,44 @@ export default function Sidebar() {
         aria-label="Main navigation"
         className={`${open ? 'block' : 'hidden'} mt-4 md:mt-10 md:block`}
       >
+        <div className="mb-5 px-3">
+          <label htmlFor="workspace-view" className="mb-2 block text-sm text-muted">View as</label>
+          <div className="relative">
+            <select
+              id="workspace-view"
+              value={editor ? 'editor' : 'manager'}
+              onChange={(event) => onChange(event.target.value === 'editor')}
+              className="w-full appearance-none rounded border border-muted bg-surface py-2 pr-9 pl-3 text-sm focus:border-accent focus-visible:outline-none"
+            >
+              <option value="manager">Manager</option>
+              <option value="editor">Editor</option>
+            </select>
+            <span className="filter-arrow" aria-hidden="true" />
+          </div>
+        </div>
         <ul className="space-y-1 text-base text-muted">
-          <li>
+          {!editor && <li>
             <NavLink to="/" end className="sidebar-link">Home</NavLink>
-          </li>
+          </li>}
           <li>
             <NavLink to="/projects" className="sidebar-link">Projects</NavLink>
           </li>
           <li>
             <NavLink to="/clients" className="sidebar-link">Clients</NavLink>
           </li>
-          <li>
-            <NavLink to="/finance" className="sidebar-link">Finance</NavLink>
-          </li>
-          <li>
-            <NavLink to="/hiring" className="sidebar-link">Hiring</NavLink>
-          </li>
-          <li>
-            <NavLink to="/sales" className="sidebar-link">Sales</NavLink>
-          </li>
+          {!editor && (
+            <>
+              <li>
+                <NavLink to="/finance" className="sidebar-link">Finance</NavLink>
+              </li>
+              <li>
+                <NavLink to="/hiring" className="sidebar-link">Hiring</NavLink>
+              </li>
+              <li>
+                <NavLink to="/sales" className="sidebar-link">Sales</NavLink>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </aside>

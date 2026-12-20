@@ -12,7 +12,12 @@ function formatAmount(amount: number, currency: string) {
   })
 }
 
-export default function ClientOverview({ clientId }: { clientId: string }) {
+interface ClientOverviewProps {
+  clientId: string
+  editor: boolean
+}
+
+export default function ClientOverview({ clientId, editor }: ClientOverviewProps) {
   const clientProjects = projects.filter((project) => project.clientId === clientId)
   const unpaidInvoices = invoices.filter((invoice) => invoice.clientId === clientId && invoice.status !== 'paid')
   const clientHiring = hiringRequests.filter((request) => request.clientId === clientId)
@@ -21,7 +26,7 @@ export default function ClientOverview({ clientId }: { clientId: string }) {
   return (
     <section className="mt-4" aria-labelledby="overview-heading">
       <h2 id="overview-heading" className="text-lg">Client overview</h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className={`mt-3 grid gap-3 ${editor ? '' : 'sm:grid-cols-2 xl:grid-cols-4'}`}>
         <Card padding="p-4">
           <h3 className="text-base">Projects</h3>
           {clientProjects.length === 0 && <p className="mt-2 text-sm text-muted">No projects yet.</p>}
@@ -35,7 +40,7 @@ export default function ClientOverview({ clientId }: { clientId: string }) {
           </ul>
         </Card>
 
-        <Card padding="p-4">
+        {!editor && <Card padding="p-4">
           <h3 className="text-base">Unpaid invoices</h3>
           {unpaidInvoices.length === 0 && <p className="mt-2 text-sm text-muted">No unpaid invoices.</p>}
           <ul className="mt-2 space-y-3 text-sm">
@@ -50,9 +55,9 @@ export default function ClientOverview({ clientId }: { clientId: string }) {
               </li>
             ))}
           </ul>
-        </Card>
+        </Card>}
 
-        <Card padding="p-4">
+        {!editor && <Card padding="p-4">
           <h3 className="text-base">Hiring</h3>
           {clientHiring.length === 0 && <p className="mt-2 text-sm text-muted">No hiring requests.</p>}
           <ul className="mt-2 space-y-3 text-sm">
@@ -63,9 +68,9 @@ export default function ClientOverview({ clientId }: { clientId: string }) {
               </li>
             ))}
           </ul>
-        </Card>
+        </Card>}
 
-        <Card padding="p-4">
+        {!editor && <Card padding="p-4">
           <h3 className="text-base">Sales</h3>
           {clientSales.length === 0 && <p className="mt-2 text-sm text-muted">No sales opportunities.</p>}
           <ul className="mt-2 space-y-3 text-sm">
@@ -77,7 +82,7 @@ export default function ClientOverview({ clientId }: { clientId: string }) {
               </li>
             ))}
           </ul>
-        </Card>
+        </Card>}
       </div>
     </section>
   )
