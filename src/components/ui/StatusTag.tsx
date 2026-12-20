@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 interface StatusTagProps {
   children: ReactNode
-  tone: 'warning' | 'info'
+  tone: 'warning' | 'info' | 'danger' | 'success'
 }
 
 export default function StatusTag({ children, tone }: StatusTagProps) {
@@ -10,6 +10,12 @@ export default function StatusTag({ children, tone }: StatusTagProps) {
 
   if (tone === 'warning') {
     color = 'bg-warning-bg text-warning'
+  }
+  if (tone === 'danger') {
+    color = 'bg-danger-bg text-danger'
+  }
+  if (tone === 'success') {
+    color = 'bg-success-bg text-success'
   }
 
   return (
