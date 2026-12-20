@@ -2,11 +2,17 @@
 
 @theme {
   --color-page: #f4f1e6;
+  --color-surface: #fffdf7;
   --color-sidebar: #ebe7d9;
   --color-border: #ddd8c8;
   --color-main: #23211c;
   --color-muted: #57534a;
   --color-accent: #92551d;
+  --color-danger: #a52c23;
+  --color-warning: #7a4b13;
+  --color-warning-bg: #fff0cf;
+  --color-info: #2d5879;
+  --color-info-bg: #e4eef6;
   --font-sans: system-ui, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 }
