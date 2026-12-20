@@ -2,6 +2,8 @@
 
 @theme {
   --color-page: #f4f1e6;
+  --color-sidebar: #ebe7d9;
+  --color-border: #ddd8c8;
   --color-main: #23211c;
   --color-muted: #57534a;
   --color-accent: #92551d;
