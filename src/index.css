@@ -32,3 +32,20 @@
     outline-offset: 3px;
   }
 }
+
+@layer components {
+  .sidebar-link {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .sidebar-link:hover {
+    color: var(--color-main);
+  }
+
+  .sidebar-link[aria-current="page"] {
+    color: var(--color-main);
+    font-weight: 600;
+  }
+}

@@ -1,21 +1,21 @@
 import Sidebar from './components/Sidebar'
+import { Route, Routes } from 'react-router-dom'
+import Home from './pages/Home'
 
 export default function App() {
   return (
     <div className="min-h-screen bg-page text-main md:flex">
       <Sidebar />
       <main className="min-w-0 flex-1 px-6 py-12 sm:px-12">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-            Wyrd Workspace
-          </p>
-          <h1 className="mt-4 text-xl font-normal tracking-tight sm:text-2xl">
-            Five apps. One home.
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            Projects, Clients, Finance, Hiring and Sales in one shared workspace.
-          </p>
-        </div>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<h1 className="text-2xl">Projects</h1>} />
+          <Route path="/clients" element={<h1 className="text-2xl">Clients</h1>} />
+          <Route path="/finance" element={<h1 className="text-2xl">Finance</h1>} />
+          <Route path="/hiring" element={<h1 className="text-2xl">Hiring</h1>} />
+          <Route path="/sales" element={<h1 className="text-2xl">Sales</h1>} />
+          <Route path="*" element={<h1 className="text-2xl">Page not found</h1>} />
+        </Routes>
       </main>
     </div>
   )
