@@ -71,6 +71,9 @@ export default function Sidebar({ editor, onChange }: SidebarProps) {
             </>
           )}
         </ul>
+        <div className="mt-8 border-t border-border pt-4 text-sm">
+          <NavLink to="/design-system" className="sidebar-link">Design system</NavLink>
+        </div>
       </nav>
     </aside>
   )

@@ -3,6 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import WaitingList from '../components/WaitingList'
 import ClientOverview from '../components/ClientOverview'
+import CallReminder from '../components/CallReminder'
+import Tabs from '../components/ui/Tabs'
+import EmptyState from '../components/ui/EmptyState'
 import { getPendingItems } from '../lib/getPendingItems'
 import { clients } from '../data/clients'
 import { clientMessages } from '../data/messages'
@@ -75,7 +78,7 @@ export default function ClientDetails({ editor }: { editor: boolean }) {
               </p>
             </>
           )}
-          {!latestMessage && <p className="mt-3 text-sm text-muted">No messages yet.</p>}
+          {!latestMessage && <EmptyState title="No messages yet." />}
         </Card>
       </section>
 
@@ -104,18 +107,29 @@ export default function ClientDetails({ editor }: { editor: boolean }) {
         </div>
       </dl>
 
-      <ClientOverview clientId={client.id} editor={editor} />
+      <div className="mt-4"><CallReminder clientId={client.id} /></div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <WaitingList
-          title="Waiting on client"
-          items={waitingOnClient}
-          emptyMessage="Nothing is waiting on this client."
-        />
-        <WaitingList
-          title="Waiting on us"
-          items={waitingOnUs}
-          emptyMessage="Our team has no pending actions for this client."
+      <div className="mt-4">
+        <Tabs
+          key={`${client.id}-${editor}`}
+          label="Client details"
+          items={[
+            {
+              id: 'actions',
+              label: `Pending actions (${pendingItems.length})`,
+              content: (
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <WaitingList title="Waiting on client" items={waitingOnClient} emptyMessage="Nothing is waiting on this client." />
+                  <WaitingList title="Waiting on us" items={waitingOnUs} emptyMessage="Our team has no pending actions for this client." />
+                </div>
+              ),
+            },
+            {
+              id: 'overview',
+              label: 'Client overview',
+              content: <ClientOverview clientId={client.id} editor={editor} />,
+            },
+          ]}
         />
       </div>
     </div>

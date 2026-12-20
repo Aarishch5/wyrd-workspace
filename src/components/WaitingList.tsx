@@ -1,4 +1,5 @@
 import Card from './ui/Card'
+import EmptyState from './ui/EmptyState'
 import { demoDate } from '../data/demo'
 import type { AttentionItem } from '../types/attention'
 
@@ -24,7 +25,7 @@ export default function WaitingList({ title, items, emptyMessage }: WaitingListP
   return (
     <Card>
       <h2 className="text-lg">{title}</h2>
-      {items.length === 0 && <p className="mt-3 text-sm text-muted">{emptyMessage}</p>}
+      {items.length === 0 && <EmptyState title={emptyMessage} />}
       <ul className="divide-y divide-border">
         {sortedItems.map((item) => (
           <li key={item.id} className="py-3 last:pb-0">

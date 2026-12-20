@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import Card from '../components/ui/Card'
 import Input from '../components/ui/Input'
+import Button from '../components/ui/Button'
+import EmptyState from '../components/ui/EmptyState'
+import CallReminder from '../components/CallReminder'
 import AttentionList from '../components/AttentionList'
 import { demoDate, demoNow, demoTimeZone } from '../data/demo'
 import { getPendingItems } from '../lib/getPendingItems'
@@ -57,6 +60,8 @@ export default function Home() {
       <p className="mt-2 shrink-0 text-sm text-muted">
         <time dateTime={demoDate}>{date}</time>
       </p>
+
+      <div className="mt-4 shrink-0"><CallReminder /></div>
 
       <section aria-labelledby="attention-heading" className="mt-6 shrink-0">
         <h2 id="attention-heading" className="text-xl">What needs attention</h2>
@@ -125,10 +130,11 @@ export default function Home() {
                 placeholder="Search by title or client"
               />
             </div>
+            {hasFilters && <Button onClick={() => { setSearch(''); setModule('all'); setWaitingOn('all') }}>Clear filters</Button>}
           </div>
         </div>
         {noResults && (
-          <p role="status" className="mt-4 text-muted">No items match. Try changing your search or filters.</p>
+          <EmptyState title="No items match." description="Try changing your search or filters." />
         )}
         {!noResults && <AttentionList items={visibleItems} />}
       </section>

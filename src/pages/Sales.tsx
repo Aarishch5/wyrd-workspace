@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import StatusTag from '../components/ui/StatusTag'
+import EmptyState from '../components/ui/EmptyState'
 import { salesOpportunities } from '../data/sales'
 import { clients } from '../data/clients'
 import { demoDate } from '../data/demo'
@@ -25,7 +26,7 @@ export default function Sales() {
   return (
     <div className="max-w-6xl">
       <h1 className="text-2xl">Sales</h1>
-      {salesOpportunities.length === 0 && <p className="mt-4 text-muted">No sales opportunities yet.</p>}
+      {salesOpportunities.length === 0 && <EmptyState title="No sales opportunities yet." />}
 
       <ul className="mt-4 grid gap-3 xl:grid-cols-2">
         {sortedSales.map((sale) => {

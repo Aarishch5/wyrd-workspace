@@ -3,6 +3,9 @@ import { demoDate } from '../data/demo'
 import type { AttentionItem } from '../types/attention'
 import Card from './ui/Card'
 import StatusTag from './ui/StatusTag'
+import TableRow from './ui/TableRow'
+import EmptyState from './ui/EmptyState'
+import { Link } from 'react-router-dom'
 
 interface AttentionListProps {
   items: AttentionItem[]
@@ -48,7 +51,7 @@ export default function AttentionList({ items }: AttentionListProps) {
   )
 
   if (items.length === 0) {
-    return <p className="mt-4 text-muted">Nothing needs attention right now.</p>
+    return <EmptyState title="Nothing needs attention right now." />
   }
 
   return (
@@ -58,7 +61,7 @@ export default function AttentionList({ items }: AttentionListProps) {
           <li key={item.id}>
             <Card>
               <h3 className="font-sans font-semibold">{item.title}</h3>
-              <p className="mt-1 text-sm text-muted">{getClientName(item.clientId)} · {item.module}</p>
+              <p className="mt-1 text-sm text-muted"><Link to={`/clients/${item.clientId}`} className="text-accent hover:underline">{getClientName(item.clientId)}</Link> · {item.module}</p>
               <p className="mt-3 text-sm">{item.nextAction}</p>
               <div className="mt-3">{showWaitingOn(item.waitingOn)}</div>
               <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
@@ -91,17 +94,17 @@ export default function AttentionList({ items }: AttentionListProps) {
           </thead>
           <tbody>
             {sortedItems.map((item) => (
-              <tr key={item.id} className="border-b border-border">
-                <th scope="row" className="max-w-xs px-3 py-4 font-normal">
+              <TableRow key={item.id}>
+                <th scope="row" className="max-w-xs font-normal">
                   <p className="font-medium">{item.title}</p>
                   <p className="mt-1 text-muted">{item.nextAction}</p>
                 </th>
-                <td className="px-3 py-4">{getClientName(item.clientId)}</td>
-                <td className="px-3 py-4">{item.module}</td>
-                <td className="px-3 py-4">{item.owner}</td>
-                <td className="whitespace-nowrap px-3 py-4">{showDueDate(item.dueDate)}</td>
-                <td className="px-3 py-4">{showWaitingOn(item.waitingOn)}</td>
-              </tr>
+                <td><Link to={`/clients/${item.clientId}`} className="text-accent hover:underline">{getClientName(item.clientId)}</Link></td>
+                <td>{item.module}</td>
+                <td>{item.owner}</td>
+                <td className="whitespace-nowrap">{showDueDate(item.dueDate)}</td>
+                <td>{showWaitingOn(item.waitingOn)}</td>
+              </TableRow>
             ))}
           </tbody>
         </table>

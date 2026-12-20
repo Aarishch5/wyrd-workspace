@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card'
+import EmptyState from '../components/ui/EmptyState'
 import { clients } from '../data/clients'
 
 export default function Clients() {
@@ -8,7 +9,7 @@ export default function Clients() {
       <h1 className="text-2xl">Clients</h1>
 
       {clients.length === 0 && (
-        <p className="mt-4 text-muted">No clients yet.</p>
+        <EmptyState title="No clients yet." />
       )}
 
       <ul className="mt-6 grid gap-4 xl:grid-cols-2">

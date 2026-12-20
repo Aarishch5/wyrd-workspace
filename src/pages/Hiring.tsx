@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import StatusTag from '../components/ui/StatusTag'
+import EmptyState from '../components/ui/EmptyState'
 import { hiringRequests } from '../data/hiring'
 import { clients } from '../data/clients'
 import { projects } from '../data/projects'
@@ -17,7 +18,7 @@ export default function Hiring() {
   return (
     <div className="max-w-6xl">
       <h1 className="text-2xl">Hiring</h1>
-      {hiringRequests.length === 0 && <p className="mt-4 text-muted">No hiring requests yet.</p>}
+      {hiringRequests.length === 0 && <EmptyState title="No hiring requests yet." />}
 
       <ul className="mt-4 grid gap-3 xl:grid-cols-2">
         {sortedRequests.map((request) => {
