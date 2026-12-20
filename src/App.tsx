@@ -6,6 +6,7 @@ import ClientDetails from './pages/ClientDetails'
 import Projects from './pages/Projects'
 import Finance from './pages/Finance'
 import Hiring from './pages/Hiring'
+import Sales from './pages/Sales'
 
 export default function App() {
   return (
@@ -19,7 +20,7 @@ export default function App() {
           <Route path="/clients/:clientId" element={<ClientDetails />} />
           <Route path="/finance" element={<Finance />} />
           <Route path="/hiring" element={<Hiring />} />
-          <Route path="/sales" element={<h1 className="text-2xl">Sales</h1>} />
+          <Route path="/sales" element={<Sales />} />
           <Route path="*" element={<h1 className="text-2xl">Page not found</h1>} />
         </Routes>
       </main>
