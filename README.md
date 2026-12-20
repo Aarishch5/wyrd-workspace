@@ -15,9 +15,3 @@ npm run dev
 npm run lint
 npm run build
 ```
-
-## Deploy
-
-Build the app and publish the `dist` folder to GitHub Pages. Routes use `#` so refreshing a page works.
-
-Sample data is in `src/data`. The demo date is 20 December 2026.
